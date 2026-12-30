@@ -12,10 +12,10 @@ h1{margin:0;font-size:29px}.muted{color:#91a4ba;margin-top:5px}
 .tabs{display:flex;gap:8px;margin:18px 0}
 button,.tab{background:#10253a;color:#fff;border:1px solid #28415c;padding:10px 16px;border-radius:9px;cursor:pointer}
 .tab.active{background:#1d4d78}
-.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:#0d1b2a;border:1px solid #20354d;padding:14px;border-radius:13px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#0d1b2a;border:1px solid #20354d;padding:14px;border-radius:13px}
 .filters label{display:block;font-size:12px;color:#91a4ba}
 select{width:100%;margin-top:5px;background:#081523;color:#fff;border:1px solid #28415c;padding:9px;border-radius:8px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
 .kpi{background:#0d1b2a;border:1px solid #20354d;border-radius:13px;padding:15px}
 .kpi small{color:#91a4ba}.kpi b{display:block;font-size:22px;margin-top:5px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
@@ -26,6 +26,7 @@ select{width:100%;margin-top:5px;background:#081523;color:#fff;border:1px solid 
 .counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .count{background:#081523;border-radius:9px;padding:10px;text-align:center}
 .count span{display:block;font-size:11px;color:#91a4ba}
+.growth{margin-top:10px;font-size:13px;color:#91a4ba}.growth strong{font-size:16px}
 .g{color:#27d17f}.d{color:#ff5c6c}.n{color:#4da3ff}
 .section{background:#0d1b2a;border:1px solid #20354d;border-radius:13px;overflow:hidden;margin-top:16px}
 .section-title{padding:15px;border-bottom:1px solid #20354d;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -59,6 +60,17 @@ th{position:sticky;top:0;background:#10253a;font-size:12px;z-index:2}td{font-siz
 <div><label>Sales Head</label><select id="sh"></select></div>
 <div><label>ASM</label><select id="asm"></select></div>
 <div><label>Branch</label><select id="branch"></select></div>
+<div><label>Store Type</label><select id="storeType">
+<option value="">All</option>
+<option value="Growing Store">Growing Store</option>
+<option value="De-Growing Store">Non-Growing Store</option>
+<option value="New">New Store</option>
+</select></div>
+<div><label>Store Type Based On</label><select id="storeBasis">
+<option value="mtd_lmtd">MTD vs LMTD</option>
+<option value="mtd_lysm">MTD vs LYSM</option>
+<option value="ytd_lytd">YTD vs LYTD</option>
+</select></div>
 </div>
 
 <div class="section filter-note"><div class="section-title"><div><h2>Active Filter</h2><div id="filterSummary" class="muted">All branches</div></div><button id="clearFilters">Clear Filters</button></div></div>
@@ -67,19 +79,21 @@ th{position:sticky;top:0;background:#10253a;font-size:12px;z-index:2}td{font-siz
 <div class="kpi"><small>Selected Stores</small><b id="total">0</b></div>
 <div class="kpi"><small>MTD</small><b id="mtdTotal">0</b></div>
 <div class="kpi"><small>LMTD</small><b id="lmtdTotal">0</b></div>
+<div class="kpi"><small>LYSM</small><b id="lysmTotal">0</b></div>
 <div class="kpi"><small>YTD</small><b id="ytdTotal">0</b></div>
+<div class="kpi"><small>LYTD</small><b id="lytdTotal">0</b></div>
 </div>
 
 <div class="cards">
-<div class="card"><div class="card-title"><b>MTD vs LMTD</b><span class="card-total">Total: <strong id="total_lmtd">0</strong></span></div><div class="counts">
+<div class="card"><div class="card-title"><b>MTD vs LMTD</b><span class="card-total">Total: <strong id="total_lmtd">0</strong></span></div><div class="growth">Growth %: <strong id="gr_lmtd">—</strong> &nbsp; L2L Growth %: <strong id="gr_lmtd_l2l">—</strong></div><div class="counts">
 <div class="count g"><span>Growing</span><b id="a">0</b></div>
 <div class="count d"><span>De-Growing</span><b id="b">0</b></div>
 <div class="count n"><span>New</span><b id="c">0</b></div></div></div>
-<div class="card"><div class="card-title"><b>MTD vs LYSM</b><span class="card-total">Total: <strong id="total_lysm">0</strong></span></div><div class="counts">
+<div class="card"><div class="card-title"><b>MTD vs LYSM</b><span class="card-total">Total: <strong id="total_lysm">0</strong></span></div><div class="growth">Growth %: <strong id="gr_lysm">—</strong> &nbsp; L2L Growth %: <strong id="gr_lysm_l2l">—</strong></div><div class="counts">
 <div class="count g"><span>Growing</span><b id="d1">0</b></div>
 <div class="count d"><span>De-Growing</span><b id="d2">0</b></div>
 <div class="count n"><span>New</span><b id="d3">0</b></div></div></div>
-<div class="card"><div class="card-title"><b>YTD vs LYTD</b><span class="card-total">Total: <strong id="total_ytd">0</strong></span></div><div class="counts">
+<div class="card"><div class="card-title"><b>YTD vs LYTD</b><span class="card-total">Total: <strong id="total_ytd">0</strong></span></div><div class="growth">Growth %: <strong id="gr_ytd">—</strong> &nbsp; L2L Growth %: <strong id="gr_ytd_l2l">—</strong></div><div class="counts">
 <div class="count g"><span>Growing</span><b id="e1">0</b></div>
 <div class="count d"><span>De-Growing</span><b id="e2">0</b></div>
 <div class="count n"><span>New</span><b id="e3">0</b></div></div></div>
@@ -107,6 +121,7 @@ th{position:sticky;top:0;background:#10253a;font-size:12px;z-index:2}td{font-siz
 <th>MTD vs LMTD - G</th><th>MTD vs LMTD - D</th><th>MTD vs LMTD - New</th>
 <th>MTD vs LYSM - G</th><th>MTD vs LYSM - D</th><th>MTD vs LYSM - New</th>
 <th>YTD vs LYTD - G</th><th>YTD vs LYTD - D</th><th>YTD vs LYTD - New</th>
+<th>MTD vs LMTD Growth %</th><th>MTD vs LYSM Growth %</th><th>YTD vs LYTD Growth %</th>
 </tr></thead><tbody id="analysisBody"></tbody></table>
 </div></div>
 
@@ -114,8 +129,8 @@ th{position:sticky;top:0;background:#10253a;font-size:12px;z-index:2}td{font-siz
 <div class="section-title"><h2>Branch Performance</h2><button id="downloadBtn">Download CSV</button></div>
 <div class="table"><table><thead><tr>
 <th>Business Head</th><th>State</th><th>Sales Head</th><th>ASM</th><th>Branch</th>
-<th>MTD</th><th>LMTD</th><th>MTD vs LMTD</th><th>LYSM</th><th>MTD vs LYSM</th>
-<th>YTD</th><th>LYTD</th><th>YTD vs LYTD</th>
+<th>MTD</th><th>LMTD</th><th>MTD vs LMTD</th><th>Growth %</th><th>LYSM</th><th>MTD vs LYSM</th><th>Growth %</th>
+<th>YTD</th><th>LYTD</th><th>YTD vs LYTD</th><th>Growth %</th>
 </tr></thead><tbody id="body"></tbody></table></div>
 </div>
 </div>
@@ -158,7 +173,8 @@ function updateDependentFilters(changed){
 function applyFilters(changed="") {
  updateDependentFilters(changed);
  const f=currentFilter();
- rows=DATA.filter(x=>matches(x,f));
+ const type=$("storeType").value, basis=$("storeBasis").value;
+ rows=DATA.filter(x=>matches(x,f)&&(!type||x[metric][basis]===type));
  renderAll();
 }
 
@@ -166,7 +182,8 @@ function setup(){
  updateDependentFilters();
  ["bh","state","sh","asm","branch"].forEach(id=>$(id).addEventListener("change",()=>applyFilters(id)));
  $("analysisBy").addEventListener("change",renderAll);
- $("clearFilters").addEventListener("click",()=>{["bh","state","sh","asm","branch"].forEach(id=>$(id).value="");applyFilters();});
+ ["storeType","storeBasis"].forEach(id=>$(id).addEventListener("change",()=>applyFilters(id)));
+ $("clearFilters").addEventListener("click",()=>{["bh","state","sh","asm","branch"].forEach(id=>$(id).value="");$("storeType").value="";$("storeBasis").value="mtd_lmtd";applyFilters();});
  const now=new Date();
  $("reportDate").textContent=now.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
  $("generatedDate").textContent=now.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
@@ -177,6 +194,20 @@ function fmt(n){
  if(metric==="qty") return Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:0});
  return "₹ "+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2})+" L";
 }
+// Growth % = (current - previous) / previous * 100. No base value = "—".
+function growth(cur,prev){return prev>0?(cur-prev)/prev*100:null}
+function pct(v){return v===null?"—":(v>0?"+":"")+v.toFixed(1)+"%"}
+function pctClass(v){return v===null?"":v>=0?"g":"d"}
+const PAIRS={mtd_lmtd:["mtd","lmtd"],mtd_lysm:["mtd","lysm"],ytd_lytd:["ytd","lytd"]};
+// Total growth is calculated from summed values, not by averaging branch percentages.
+function totalGrowth(items,key){
+ const [c,p]=PAIRS[key];
+ return growth(items.reduce((s,x)=>s+x[metric][c],0),items.reduce((s,x)=>s+x[metric][p],0));
+}
+// Branch growth is blank for New stores.
+function branchGrowth(d,key){const [c,p]=PAIRS[key];return d[key]==="New"?null:growth(d[c],d[p])}
+function cell(v){return `<td class="${pctClass(v)}">${pct(v)}</td>`}
+function setPct(id,v){$(id).textContent=pct(v);$(id).className=pctClass(v)}
 function statusClass(s){return s==="Growing Store"?"g":s==="De-Growing Store"?"d":s==="New"?"n":""}
 
 function renderKPIs(){
@@ -184,7 +215,9 @@ function renderKPIs(){
  $("total").textContent=rows.length.toLocaleString("en-IN");
  $("mtdTotal").textContent=fmt(d.reduce((s,x)=>s+x.mtd,0));
  $("lmtdTotal").textContent=fmt(d.reduce((s,x)=>s+x.lmtd,0));
+ $("lysmTotal").textContent=fmt(d.reduce((s,x)=>s+x.lysm,0));
  $("ytdTotal").textContent=fmt(d.reduce((s,x)=>s+x.ytd,0));
+ $("lytdTotal").textContent=fmt(d.reduce((s,x)=>s+x.lytd,0));
  $("badge").textContent=rows.length+" / "+DATA.length+" branches";
 }
 
@@ -195,6 +228,10 @@ function renderCards(){
  $("total_lmtd").textContent=l2lLmtd;
  $("total_lysm").textContent=l2lLysm;
  $("total_ytd").textContent=l2lYtd;
+ [["gr_lmtd","mtd_lmtd"],["gr_lysm","mtd_lysm"],["gr_ytd","ytd_lytd"]].forEach(([id,k])=>{
+   setPct(id,totalGrowth(rows,k));
+   setPct(id+"_l2l",totalGrowth(rows.filter(x=>x[metric][k]!=="New"),k));
+ });
  $("a").textContent=count("mtd_lmtd","Growing Store");
  $("b").textContent=count("mtd_lmtd","De-Growing Store");
  $("c").textContent=count("mtd_lmtd","New");
@@ -208,16 +245,16 @@ function renderCards(){
 
 function renderTable(){
  if(!rows.length){
-   $("body").innerHTML='<tr><td colspan="13" style="text-align:center;padding:25px">No data for the selected filters.</td></tr>';
+   $("body").innerHTML='<tr><td colspan="16" style="text-align:center;padding:25px">No data for the selected filters.</td></tr>';
    return;
  }
  $("body").innerHTML=rows.map(x=>{
    const d=x[metric];
    return `<tr>
    <td>${esc(x.business_head)}</td><td>${esc(x.state)}</td><td>${esc(x.sales_head)}</td><td>${esc(x.asm)}</td><td><b>${esc(x.branch)}</b></td>
-   <td>${fmt(d.mtd)}</td><td>${fmt(d.lmtd)}</td><td class="${statusClass(d.mtd_lmtd)}">${esc(d.mtd_lmtd)}</td>
-   <td>${fmt(d.lysm)}</td><td class="${statusClass(d.mtd_lysm)}">${esc(d.mtd_lysm)}</td>
-   <td>${fmt(d.ytd)}</td><td>${fmt(d.lytd)}</td><td class="${statusClass(d.ytd_lytd)}">${esc(d.ytd_lytd)}</td>
+   <td>${fmt(d.mtd)}</td><td>${fmt(d.lmtd)}</td><td class="${statusClass(d.mtd_lmtd)}">${esc(d.mtd_lmtd)}</td>${cell(branchGrowth(d,"mtd_lmtd"))}
+   <td>${fmt(d.lysm)}</td><td class="${statusClass(d.mtd_lysm)}">${esc(d.mtd_lysm)}</td>${cell(branchGrowth(d,"mtd_lysm"))}
+   <td>${fmt(d.ytd)}</td><td>${fmt(d.lytd)}</td><td class="${statusClass(d.ytd_lytd)}">${esc(d.ytd_lytd)}</td>${cell(branchGrowth(d,"ytd_lytd"))}
    </tr>`;
  }).join("");
 }
@@ -238,6 +275,7 @@ function renderAnalysis(){
    <td class="g">${c("mtd_lmtd","Growing Store")}</td><td class="d">${c("mtd_lmtd","De-Growing Store")}</td><td class="n">${c("mtd_lmtd","New")}</td>
    <td class="g">${c("mtd_lysm","Growing Store")}</td><td class="d">${c("mtd_lysm","De-Growing Store")}</td><td class="n">${c("mtd_lysm","New")}</td>
    <td class="g">${c("ytd_lytd","Growing Store")}</td><td class="d">${c("ytd_lytd","De-Growing Store")}</td><td class="n">${c("ytd_lytd","New")}</td>
+   ${cell(totalGrowth(items,"mtd_lmtd"))}${cell(totalGrowth(items,"mtd_lysm"))}${cell(totalGrowth(items,"ytd_lytd"))}
    </tr>`;
  }).join("");
 }
@@ -261,19 +299,19 @@ function renderHierarchyChart(){
 }
 
 function renderFilterSummary(){
- const f=currentFilter(); const parts=[]; if(f.bh)parts.push("BH: "+f.bh); if(f.state)parts.push("State: "+f.state); if(f.sh)parts.push("SH: "+f.sh); if(f.asm)parts.push("ASM: "+f.asm); if(f.branch)parts.push("Branch: "+f.branch); $("filterSummary").textContent=parts.length?parts.join("  •  "):"All branches";
+ const f=currentFilter(); const parts=[]; if(f.bh)parts.push("BH: "+f.bh); if(f.state)parts.push("State: "+f.state); if(f.sh)parts.push("SH: "+f.sh); if(f.asm)parts.push("ASM: "+f.asm); if(f.branch)parts.push("Branch: "+f.branch); const t=$("storeType"),b=$("storeBasis"); if(t.value)parts.push("Store: "+t.options[t.selectedIndex].text+" ("+b.options[b.selectedIndex].text+")"); $("filterSummary").textContent=parts.length?parts.join("  •  "):"All branches";
 }
 
 function renderAll(){renderKPIs();renderCards();renderAnalysis();renderTable();renderComparisonChart();renderHierarchyChart();renderFilterSummary()}
 
 document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
- tab.classList.add("active");metric=tab.dataset.m;renderAll();
+ tab.classList.add("active");metric=tab.dataset.m;applyFilters();
 }));
 
 $("downloadBtn").addEventListener("click",()=>{
- const h=["Business Head","State","Sales Head","ASM","Branch","MTD","LMTD","MTD vs LMTD","LYSM","MTD vs LYSM","YTD","LYTD","YTD vs LYTD"];
- const a=[h,...rows.map(x=>{const d=x[metric];return[x.business_head,x.state,x.sales_head,x.asm,x.branch,d.mtd,d.lmtd,d.mtd_lmtd,d.lysm,d.mtd_lysm,d.ytd,d.lytd,d.ytd_lytd]})];
+ const h=["Business Head","State","Sales Head","ASM","Branch","MTD","LMTD","MTD vs LMTD","MTD vs LMTD Growth %","LYSM","MTD vs LYSM","MTD vs LYSM Growth %","YTD","LYTD","YTD vs LYTD","YTD vs LYTD Growth %"];
+ const a=[h,...rows.map(x=>{const d=x[metric];return[x.business_head,x.state,x.sales_head,x.asm,x.branch,d.mtd,d.lmtd,d.mtd_lmtd,pct(branchGrowth(d,"mtd_lmtd")),d.lysm,d.mtd_lysm,pct(branchGrowth(d,"mtd_lysm")),d.ytd,d.lytd,d.ytd_lytd,pct(branchGrowth(d,"ytd_lytd"))]})];
  const csv=a.map(r=>r.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n");
  const u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
  const a1=document.createElement("a");a1.href=u;a1.download="performance_"+metric+".csv";a1.click();URL.revokeObjectURL(u);
